@@ -43,17 +43,25 @@
     "fix": "ultracite fix"
   },
   "dependencies": {
+    "@tanstack/charts": "^1.5.0",
+    "@tanstack/markdown": "^1.2.1",
+    "@tanstack/react-db": "^1.0.0-rc.1.6",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-store": "^0.11.4",
+    "@tanstack/react-table": "^9.3.1",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "^2.6.9",
     "@cloudflare/workers-types": "catalog:",
     "@gameStore/config": "workspace:*",
     "@types/node": "catalog:",
     "lefthook": "latest",
     "turbo": "^2.11.11",
     "typescript": "catalog:",
-    "ultracite": "8.0.0",
+    "ultracite": "^8.3.2",
     "varlock": "catalog:"
   },
   "packageManager": "bun@1.4.5"

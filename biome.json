@@ -1,15 +1,21 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["ultracite/biome/core", "ultracite/biome/react", "ultracite/biome/tanstack"],
   "vcs": {
-    "enabled": false,
+    "enabled": true,
     "clientKind": "git",
-    "useIgnoreFile": false
+    "useIgnoreFile": true
   },
   "files": {
-    "ignoreUnknown": false,
+    "ignoreUnknown": true,
     "includes": [
-      "**",
+      "apps/**",
+      "packages/**",
+      "!**/packages/ui/*",
+      ".agents/**",
+      "docs/**",
+      "*.json",
+      "*.jsonc",
+      "*.md",
       "!**/.next",
       "!**/dist",
       "!**/.turbo",
@@ -25,40 +31,50 @@
       "!**/.wrangler",
       "!**/.alchemy",
       "!**/.svelte-kit",
-      "!**/wrangler.jsonc",
       "!**/.source",
-      "!**/convex/_generated"
+      "!**/convex/_generated",
+      "!**/routeTree.gen.ts",
+      "!**/wrangler.jsonc",
+      "!bts.jsonc"
     ]
   },
   "formatter": {
     "enabled": true,
     "indentStyle": "tab"
   },
-  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended",
-      "correctness": {
-        "useExhaustiveDependencies": "info"
+      "recommended": true,
+      "suspicious": {
+        "noExplicitAny": "error"
       },
-      "nursery": {
-        "useTailwindSortedClasses": {
-          "level": "warn",
-          "fix": "safe"
-        }
+      "performance": {
+        "noNamespaceImport": "off",
+        "noBarrelFile": "off"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "warn"
       },
       "style": {
+        "noNonNullAssertion": "off",
         "noParameterAssign": "error",
         "useAsConstAssertion": "error",
-        "useDefaultParameterLast": "error",
+        "useDefaultParameterLast": "warn",
         "useEnumInitializers": "error",
         "useSelfClosingElements": "error",
-        "useSingleVarDeclarator": "error",
+        "useSingleVarDeclarator": "warn",
         "noUnusedTemplateLiteral": "error",
         "useNumberNamespace": "error",
-        "noInferrableTypes": "error",
-        "noUselessElse": "error"
+        "noInferrableTypes": "warn",
+        "noUselessElse": "warn"
       }
     }
   },
@@ -71,5 +87,29 @@
     "parser": {
       "tailwindDirectives": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "apps/web/**/*.ts",
+        "apps/web/**/*.tsx",
+        "packages/ui/**/*.ts",
+        "packages/ui/**/*.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useExhaustiveDependencies": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.json", "**/*.jsonc"],
+      "formatter": {
+        "indentStyle": "space"
+      }
+    }
+  ],
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"]
 }
