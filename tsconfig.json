@@ -1,0 +1,3 @@
+{
+  "extends": "@gameStore/config/tsconfig.base.json"
+}
